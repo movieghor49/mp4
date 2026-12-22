@@ -152,6 +152,21 @@
       opacity: 0;
       pointer-events: none;
     }
+
+    /* Hide Instagram Embed Header (Profile), Footer (Likes/Comments) & Scrollbar */
+    .insta-crop-iframe {
+      position: absolute;
+      top: -62px;
+      left: 0;
+      width: calc(100% + 22px);
+      height: calc(100% + 280px);
+      border: 0;
+    }
+
+    /* Tighter crop wrapper specifically for Instagram Reels so the white footer stays hidden */
+    .insta-crop-wrap {
+      aspect-ratio: 4 / 5;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-fuchsia-500 selection:text-white">
@@ -214,12 +229,11 @@
     // 1. Your Download Redirect Link (applied to every button automatically)
     const DOWNLOAD_URL = "https://apiguinee.org/4/6affbff399c86f0cc676cde516c72141";
 
-    // 2. Your Video List (add as many YouTube Shorts / embed / watch URLs as you want)
+    // 2. Your Video List (add YouTube Shorts, embed, watch, or Instagram Reel links)
     const videos = [
       "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
+      "https://youtube.com/shorts/pvlYliIcOgo?feature=share",
       "https://www.instagram.com/reel/DhPdK-jqqUS/?dmpr=bmthcmp3Mmg2OHly",
-      "https://www.youtube.com/embed/aqz-KE-bpKQ",
-      "https://www.youtube.com/embed/LXb3EKWsInQ",
       // "https://www.youtube.com/shorts/VIDEO_ID_3",
       // Ekhane notun line e link dilei website e auto add hoye jabe!
     ];
@@ -247,12 +261,22 @@
       }, 3000);
     }
 
-    // Convert any YouTube Shorts, youtu.be, watch, or embed URL to an auto-playing, looping embed URL
-    function formatYouTubeShortEmbedUrl(rawUrl) {
+    // Convert YouTube Shorts, youtu.be, watch, embed, or Instagram Reel/Post URLs to embeddable URLs
+    function formatVideoEmbedUrl(rawUrl) {
       const url = (rawUrl || '').trim();
-      if (!url) return '';
+      if (!url) return { embedUrl: '', isInstagram: false };
 
       try {
+        // Instagram Reel / Post match
+        const instaMatch = url.match(/instagram\.com\/(?:reel|p|tv)\/([a-zA-Z0-9_-]+)/);
+        if (instaMatch && instaMatch[1]) {
+          return {
+            embedUrl: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`,
+            isInstagram: true,
+          };
+        }
+
+        // YouTube Shorts / embed / youtu.be / watch match
         const shortMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
         const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
         const youtuBeMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
@@ -265,13 +289,16 @@
           (watchMatch && watchMatch[1]);
 
         if (videoId) {
-          return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`;
+          return {
+            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`,
+            isInstagram: false,
+          };
         }
       } catch (err) {
         // Fallback to raw URL
       }
 
-      return url;
+      return { embedUrl: url, isInstagram: false };
     }
 
     // Render all videos in a clean single-column layout
@@ -286,13 +313,15 @@
     if (videoList) {
       videos.forEach((rawUrl, index) => {
         const num = index + 1;
-        const embedUrl = formatYouTubeShortEmbedUrl(rawUrl);
+        const { embedUrl, isInstagram } = formatVideoEmbedUrl(rawUrl);
         const badgeClass = badgeStyles[index % badgeStyles.length];
         const tagClass = tagColors[index % tagColors.length];
+        const subLabel = isInstagram ? 'Insta Reel' : 'Auto-Play HD';
+        const formatLabel = isInstagram ? '9:16 Reel' : '9:16 Shorts';
 
         const section = document.createElement('section');
         section.className = 'flex flex-col items-center gap-6 w-full';
-        section.setAttribute('aria-label', `Trending YouTube Short ${num}`);
+        section.setAttribute('aria-label', `Trending Video ${num}`);
 
         section.innerHTML = `
           <div class="video-card w-full max-w-[380px] mx-auto rounded-2xl p-3 sm:p-4">
@@ -301,16 +330,17 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider border ${badgeClass}">
                   Short #${num}
                 </span>
-                <span class="text-xs sm:text-sm font-medium text-slate-300">Auto-Play HD</span>
+                <span class="text-xs sm:text-sm font-medium text-slate-300">${subLabel}</span>
               </div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider ${tagClass}">9:16 Shorts</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider ${tagClass}">${formatLabel}</span>
             </div>
 
-            <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-slate-950 ring-1 ring-white/10">
+            <div class="relative w-full ${isInstagram ? 'insta-crop-wrap' : 'aspect-[9/16]'} rounded-xl overflow-hidden bg-slate-950 ring-1 ring-white/10">
               <iframe
-                class="absolute inset-0 w-full h-full border-0"
+                class="${isInstagram ? 'insta-crop-iframe' : 'absolute inset-0 w-full h-full border-0'}"
                 src="${embedUrl}"
-                title="Trending YouTube Short ${num}"
+                title="Trending Video ${num}"
+                scrolling="${isInstagram ? 'no' : 'auto'}"
                 allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                 allowfullscreen
                 loading="lazy"
