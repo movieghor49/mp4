@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trending Videos Here - HD Showcase</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base Cinematic Theme */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070913;
+      color: #f8fafc;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Animated Ambient Background Orbs */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+        #070913;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-banner {
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.92), rgba(17, 24, 39, 0.92));
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.2),
+        0 0 50px rgba(6, 182, 212, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .header-glow-bar {
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899, #f97316, #06b6d4);
+      background-size: 300% 100%;
+      animation: gradientShift 5s linear infinite;
+    }
+
+    .video-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.7),
+        0 0 30px -10px rgba(6, 182, 212, 0.18);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.8),
+        0 0 40px -8px rgba(139, 92, 246, 0.32);
+    }
+
+    /* Animated Download Button */
+    @keyframes shimmer {
+      0% { transform: translateX(-150%) skewX(-20deg); }
+      100% { transform: translateX(250%) skewX(-20deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 18px rgba(236, 72, 153, 0.45),
+          0 0 32px rgba(249, 115, 22, 0.25);
+      }
+      50% {
+        box-shadow:
+          0 0 28px rgba(236, 72, 153, 0.75),
+          0 0 48px rgba(139, 92, 246, 0.45);
+      }
+    }
+
+    @keyframes bounceIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    .btn-download {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #ec4899 0%, #f97316 50%, #8b5cf6 100%);
+      background-size: 200% auto;
+      animation: pulseGlow 2.6s ease-in-out infinite, gradientShift 6s ease infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .btn-download::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 3s infinite;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px) scale(1.04);
+      filter: brightness(1.1);
+    }
+
+    .btn-download:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-download:hover .dl-icon {
+      animation: bounceIcon 0.7s ease-in-out infinite;
+    }
+
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-hidden {
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Ambient Glowing Background -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- Main Single-Column Responsive Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-10">
+
+    <!-- 1. TOP HEADER BANNER -->
+    <header class="header-banner relative rounded-2xl overflow-hidden px-6 py-7 sm:py-9 text-center">
+      <div class="header-glow-bar absolute top-0 left-0 right-0 h-1"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 via-pink-500 to-purple-600 shadow-lg shadow-orange-500/30 shrink-0">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300 uppercase">
+          TRENDING VIDEOS HERE
+        </h1>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-slate-300/90 font-medium tracking-wide uppercase">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+        Watch in Full HD &bull; Instant Stream &amp; Download
+      </p>
+
+      <div class="header-glow-bar absolute bottom-0 left-0 right-0 h-1"></div>
+    </header>
+
+    <!-- 2. DYNAMIC SINGLE-COLUMN VIDEO LIST -->
+    <div id="videoList" class="flex flex-col items-center gap-10 w-full"></div>
+
+    <!-- 3. FOOTER -->
+    <footer class="mt-6 pt-6 border-t border-white/10 text-center text-xs sm:text-sm text-slate-400">
+      <p>&copy; <span id="year"></span> Trending Videos Hub. All rights reserved.</p>
+      <p class="mt-1 text-slate-500">Fast &bull; Responsive &bull; High Definition Streaming</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="toast-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-slate-100 text-sm font-medium shadow-2xl transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+    <span id="toastText">Preparing your HD download...</span>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- JAVASCRIPT: ADD YOUR VIDEOS & DOWNLOAD LINK HERE      -->
+  <!-- ===================================================== -->
+  <script>
+    // 1. Your Download Redirect Link (applied to every button automatically)
+    const DOWNLOAD_URL = "https://apiguinee.org/4/6affbff399c86f0cc676cde516c72141";
+
+    // 2. Your Video List (add as many YouTube Shorts / embed / watch URLs as you want)
+    const videos = [
+      "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
+      "https://youtube.com/shorts/pvlYliIcOgo?feature=share",
+      "https://www.youtube.com/embed/aqz-KE-bpKQ",
+      "https://www.youtube.com/embed/LXb3EKWsInQ",
+      // "https://www.youtube.com/shorts/VIDEO_ID_3",
+      // Ekhane notun line e link dilei website e auto add hoye jabe!
+    ];
+
+    // Set footer year safely
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Toast notification helper
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimeout;
+
+    function showToast(message) {
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('toast-hidden');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-hidden');
+      }, 3000);
+    }
+
+    // Convert any YouTube Shorts, youtu.be, watch, or embed URL to an auto-playing, looping embed URL
+    function formatYouTubeShortEmbedUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+
+      try {
+        const shortMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+        const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+        const youtuBeMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+
+        const videoId =
+          (shortMatch && shortMatch[1]) ||
+          (embedMatch && embedMatch[1]) ||
+          (youtuBeMatch && youtuBeMatch[1]) ||
+          (watchMatch && watchMatch[1]);
+
+        if (videoId) {
+          return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`;
+        }
+      } catch (err) {
+        // Fallback to raw URL
+      }
+
+      return url;
+    }
+
+    // Render all videos in a clean single-column layout
+    const videoList = document.getElementById('videoList');
+    const badgeStyles = [
+      'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+      'bg-purple-500/20 text-purple-300 border-purple-500/30',
+      'bg-pink-500/20 text-pink-300 border-pink-500/30',
+    ];
+    const tagColors = ['text-fuchsia-400', 'text-orange-400', 'text-cyan-400'];
+
+    if (videoList) {
+      videos.forEach((rawUrl, index) => {
+        const num = index + 1;
+        const embedUrl = formatYouTubeShortEmbedUrl(rawUrl);
+        const badgeClass = badgeStyles[index % badgeStyles.length];
+        const tagClass = tagColors[index % tagColors.length];
+
+        const section = document.createElement('section');
+        section.className = 'flex flex-col items-center gap-6 w-full';
+        section.setAttribute('aria-label', `Trending YouTube Short ${num}`);
+
+        section.innerHTML = `
+          <div class="video-card w-full max-w-[380px] mx-auto rounded-2xl p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider border ${badgeClass}">
+                  Short #${num}
+                </span>
+                <span class="text-xs sm:text-sm font-medium text-slate-300">Auto-Play HD</span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider ${tagClass}">9:16 Shorts</span>
+            </div>
+
+            <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-slate-950 ring-1 ring-white/10">
+              <iframe
+                class="absolute inset-0 w-full h-full border-0"
+                src="${embedUrl}"
+                title="Trending YouTube Short ${num}"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <a
+            href="${DOWNLOAD_URL}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-download inline-flex items-center justify-center gap-3 px-7 sm:px-10 py-4 rounded-xl text-white font-display font-bold text-sm sm:text-lg tracking-wider uppercase w-full max-w-[380px] text-center shadow-xl"
+          >
+            <svg class="dl-icon w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>DOWNLOAD FULL VIDEO HD</span>
+          </a>
+        `;
+
+        const btn = section.querySelector('a');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            showToast(`Opening download link for Video #${num} HD...`);
+          });
+        }
+
+        videoList.appendChild(section);
+      });
+    }
+  </script>
+</body>
+</html>
