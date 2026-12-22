@@ -3,7 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trending Videos Here - HD Showcase</title>
+  <title>Trending Videos Here - Watch &amp; Download Viral HD Shorts &amp; Reels</title>
+  <!-- SEO Meta Tags for Google Indexing -->
+  <meta name="description" content="Watch and download the latest trending videos, viral Instagram Reels, and YouTube Shorts in full HD. Fast, mobile-friendly streaming updated daily." />
+  <meta name="keywords" content="trending videos, viral reels, instagram reels, youtube shorts, hd short videos, trending shorts, viral video download, watch reels online, full hd videos, short video hub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Trending Videos Hub" />
+  <meta name="theme-color" content="#070913" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Trending Videos Here - Viral HD Shorts &amp; Reels" />
+  <meta property="og:description" content="Watch and download trending Instagram Reels and YouTube Shorts in full HD. Instant stream on mobile and desktop." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trending Videos Here - Viral HD Shorts &amp; Reels" />
+  <meta name="twitter:description" content="Watch and download the latest viral Shorts and Instagram Reels in HD." />
+
+  <!-- Structured Data (JSON-LD) for Google Search -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Trending Videos Hub",
+      "description": "Watch and download trending viral Instagram Reels and YouTube Shorts in full HD."
+    }
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Space Grotesk -->
@@ -231,12 +255,22 @@
 
     // 2. Your Video List (add YouTube Shorts, embed, watch, Instagram Reel, OR direct .mp4 / GitHub links)
     const videos = [
-      "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
-      "https://youtube.com/shorts/pvlYliIcOgo?feature=share",
       "https://www.instagram.com/reel/DhPdK-jqqUS/?dmpr=bmthcmp3Mmg2OHly",
+      "https://www.instagram.com/reel/DhPbh4xhf1C/?dmpr=bDR4bmNucnNybGUw",
+      "https://www.instagram.com/reel/DhI_ViRpulc/?evlk=MWp0ZnJhNjdleWl1YQ==",
+      "https://www.instagram.com/reel/DhDrl19yS8I/?lqvp=M2RyNHdrNGtudmx0",
+      "https://www.instagram.com/reel/DhPmugzsiVn/?lqvp=MXZxemM5bDJ2MnpwNA==",
+      // "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
       // "videos/reel1.mp4", // <-- GitHub repo-te videos/ folder e MP4 rakhle emon bhabe add korun
       // Ekhane notun line e link dilei website e auto add hoye jabe!
     ];
+
+    // Set footer year safely
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
     // Convert YouTube Shorts, youtu.be, watch, embed, Instagram Reel/Post, or direct MP4/WebM URLs
     function formatVideoEmbedUrl(rawUrl) {
       const url = (rawUrl || '').trim();
@@ -299,46 +333,6 @@
         toast.classList.remove('toast-enter');
         toast.classList.add('toast-hidden');
       }, 3000);
-    }
-
-    // Convert YouTube Shorts, youtu.be, watch, embed, or Instagram Reel/Post URLs to embeddable URLs
-    function formatVideoEmbedUrl(rawUrl) {
-      const url = (rawUrl || '').trim();
-      if (!url) return { embedUrl: '', isInstagram: false };
-
-      try {
-        // Instagram Reel / Post match
-        const instaMatch = url.match(/instagram\.com\/(?:reel|p|tv)\/([a-zA-Z0-9_-]+)/);
-        if (instaMatch && instaMatch[1]) {
-          return {
-            embedUrl: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`,
-            isInstagram: true,
-          };
-        }
-
-        // YouTube Shorts / embed / youtu.be / watch match
-        const shortMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
-        const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
-        const youtuBeMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
-        const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-
-        const videoId =
-          (shortMatch && shortMatch[1]) ||
-          (embedMatch && embedMatch[1]) ||
-          (youtuBeMatch && youtuBeMatch[1]) ||
-          (watchMatch && watchMatch[1]);
-
-        if (videoId) {
-          return {
-            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`,
-            isInstagram: false,
-          };
-        }
-      } catch (err) {
-        // Fallback to raw URL
-      }
-
-      return { embedUrl: url, isInstagram: false };
     }
 
     // Render all videos in a clean single-column layout
