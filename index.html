@@ -229,19 +229,59 @@
     // 1. Your Download Redirect Link (applied to every button automatically)
     const DOWNLOAD_URL = "https://apiguinee.org/4/6affbff399c86f0cc676cde516c72141";
 
-    // 2. Your Video List (add YouTube Shorts, embed, watch, or Instagram Reel links)
+    // 2. Your Video List (add YouTube Shorts, embed, watch, Instagram Reel, OR direct .mp4 / GitHub links)
     const videos = [
       "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
       "https://youtube.com/shorts/pvlYliIcOgo?feature=share",
       "https://www.instagram.com/reel/DhPdK-jqqUS/?dmpr=bmthcmp3Mmg2OHly",
-      // "https://www.youtube.com/shorts/VIDEO_ID_3",
+      // "videos/reel1.mp4", // <-- GitHub repo-te videos/ folder e MP4 rakhle emon bhabe add korun
       // Ekhane notun line e link dilei website e auto add hoye jabe!
     ];
+    // Convert YouTube Shorts, youtu.be, watch, embed, Instagram Reel/Post, or direct MP4/WebM URLs
+    function formatVideoEmbedUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return { embedUrl: '', type: 'iframe', isInstagram: false };
 
-    // Set footer year safely
-    const yearEl = document.getElementById('year');
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
+      // Direct video file (.mp4, .webm, .ogg, .mov) hosted on GitHub or anywhere else
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+        return { embedUrl: url, type: 'video', isInstagram: false };
+      }
+
+      try {
+        // Instagram Reel / Post match
+        const instaMatch = url.match(/instagram\.com\/(?:reel|p|tv)\/([a-zA-Z0-9_-]+)/);
+        if (instaMatch && instaMatch[1]) {
+          return {
+            embedUrl: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`,
+            type: 'iframe',
+            isInstagram: true,
+          };
+        }
+
+        // YouTube Shorts / embed / youtu.be / watch match
+        const shortMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+        const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+        const youtuBeMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+
+        const videoId =
+          (shortMatch && shortMatch[1]) ||
+          (embedMatch && embedMatch[1]) ||
+          (youtuBeMatch && youtuBeMatch[1]) ||
+          (watchMatch && watchMatch[1]);
+
+        if (videoId) {
+          return {
+            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`,
+            type: 'iframe',
+            isInstagram: false,
+          };
+        }
+      } catch (err) {
+        // Fallback to raw URL
+      }
+
+      return { embedUrl: url, type: 'iframe', isInstagram: false };
     }
 
     // Toast notification helper
@@ -313,11 +353,32 @@
     if (videoList) {
       videos.forEach((rawUrl, index) => {
         const num = index + 1;
-        const { embedUrl, isInstagram } = formatVideoEmbedUrl(rawUrl);
+        const { embedUrl, type, isInstagram } = formatVideoEmbedUrl(rawUrl);
         const badgeClass = badgeStyles[index % badgeStyles.length];
         const tagClass = tagColors[index % tagColors.length];
-        const subLabel = isInstagram ? 'Insta Reel' : 'Auto-Play HD';
-        const formatLabel = isInstagram ? '9:16 Reel' : '9:16 Shorts';
+        const subLabel = type === 'video' ? 'Direct HD' : isInstagram ? 'Insta Reel' : 'Auto-Play HD';
+        const formatLabel = type === 'video' ? '9:16 Video' : isInstagram ? '9:16 Reel' : '9:16 Shorts';
+
+        const playerHtml =
+          type === 'video'
+            ? `<video
+                class="w-full h-full object-cover"
+                src="${embedUrl}"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+              ></video>`
+            : `<iframe
+                class="${isInstagram ? 'insta-crop-iframe' : 'absolute inset-0 w-full h-full border-0'}"
+                src="${embedUrl}"
+                title="Trending Video ${num}"
+                scrolling="${isInstagram ? 'no' : 'auto'}"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>`;
 
         const section = document.createElement('section');
         section.className = 'flex flex-col items-center gap-6 w-full';
@@ -336,15 +397,7 @@
             </div>
 
             <div class="relative w-full ${isInstagram ? 'insta-crop-wrap' : 'aspect-[9/16]'} rounded-xl overflow-hidden bg-slate-950 ring-1 ring-white/10">
-              <iframe
-                class="${isInstagram ? 'insta-crop-iframe' : 'absolute inset-0 w-full h-full border-0'}"
-                src="${embedUrl}"
-                title="Trending Video ${num}"
-                scrolling="${isInstagram ? 'no' : 'auto'}"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
+              ${playerHtml}
             </div>
           </div>
 
