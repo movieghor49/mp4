@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trending Videos Here - Watch &amp; Download Viral HD Shorts &amp; Reels</title>
   <meta name="google-site-verification" content="zuYa6_4_sv7uVewbvWroO6xPy6SDuylvhe0snQa8cxw" />
+  <script data-cfasync="false" src="https://sufae.com/1/49d4d80cc93d8ffd21c953739b4c4cff"></script>
   <!-- SEO Meta Tags for Google Indexing -->
   <meta name="description" content="Watch and download the latest trending videos, viral Instagram Reels, and YouTube Shorts in full HD. Fast, mobile-friendly streaming updated daily." />
   <meta name="keywords" content="trending videos, viral reels, instagram reels, youtube shorts, hd short videos, trending shorts, viral video download, watch reels online, full hd videos, short video hub" />
@@ -167,6 +168,25 @@
       animation: bounceIcon 0.7s ease-in-out infinite;
     }
 
+    /* Like & Share Action Bar */
+    .action-btn {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .action-btn.liked {
+      border-color: rgba(244, 63, 94, 0.7);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+    }
+
     .toast-enter {
       transform: translateY(0);
       opacity: 1;
@@ -193,7 +213,6 @@
       aspect-ratio: 4 / 5;
     }
   </style>
-  <script data-cfasync="false" src="https://sufae.com/1/49d4d80cc93d8ffd21c953739b4c4cff"></script>
 </head>
 <body class="antialiased selection:bg-fuchsia-500 selection:text-white">
 
@@ -237,6 +256,48 @@
     </footer>
   </main>
 
+  <!-- Share Modal -->
+  <div
+    id="shareModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-cyan-500/35 p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="shareModalTitle" class="font-display text-lg font-bold text-white">Share Video Link</h2>
+        <button
+          type="button"
+          id="closeShareModal"
+          class="text-slate-400 hover:text-white text-xl leading-none px-2 py-1"
+          aria-label="Close share modal"
+        >&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">Copy this shareable link or send it directly to your friends:</p>
+      <div class="flex items-center gap-2 mb-4">
+        <input
+          id="shareLinkInput"
+          type="text"
+          readonly
+          class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-xs sm:text-sm text-cyan-200 focus:outline-none"
+        />
+        <button
+          type="button"
+          id="copyShareLinkBtn"
+          class="shrink-0 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:brightness-110 transition"
+        >Copy</button>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button
+          type="button"
+          id="nativeShareBtn"
+          class="rounded-xl border border-white/15 bg-slate-800 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-700 transition"
+        >Share via Device</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div
     id="toast"
@@ -253,7 +314,7 @@
   <!-- ===================================================== -->
   <script>
     // 1. Your Download Redirect Link (applied to every button automatically)
-    const DOWNLOAD_URL = "https://apiguinee.org/4/6affbff399c86f0cc676cde516c72141";
+    const DOWNLOAD_URL = "https://apiguinee.org/4/094485f81b15cf468df885abeb6a3271";
 
     // 2. Your Video List (add YouTube Shorts, embed, watch, Instagram Reel, OR direct .mp4 / GitHub links)
     const videos = [
@@ -271,9 +332,57 @@
       "videos/video12.mp4.mp4",
       "videos/video13.mp4.mp4",
       "videos/video14.mp4.mp4",
+      "videos/video15.mp4.mp4",
+      "videos/video16.mp4.mp4",
+      "videos/video17.mp4.mp4",
+      "videos/video18.mp4.mp4",
       // "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
       // Ekhane notun line e link dilei website e auto add hoye jabe!
     ];
+
+    // Different initial Like & Share counts per video (auto-generates for any new video added)
+    const presetStats = [
+      { likes: 180000, shares: 55000 },
+      { likes: 245000, shares: 78000 },
+      { likes: 132000, shares: 34000 },
+      { likes: 318000, shares: 92000 },
+      { likes: 96000, shares: 27000 },
+      { likes: 412000, shares: 114000 },
+      { likes: 164000, shares: 48000 },
+      { likes: 279000, shares: 83000 },
+      { likes: 118000, shares: 31000 },
+      { likes: 356000, shares: 105000 },
+      { likes: 204000, shares: 61000 },
+      { likes: 149000, shares: 42000 },
+      { likes: 295000, shares: 89000 },
+      { likes: 223000, shares: 67000 },
+      { likes: 192000, shares: 58000 },
+      { likes: 268000, shares: 74000 },
+      { likes: 141000, shares: 39000 },
+      { likes: 334000, shares: 96000 },
+    ];
+
+    function getVideoStats(index) {
+      if (presetStats[index]) return { ...presetStats[index] };
+      const baseLikes = 85000 + ((index * 47300) % 340000);
+      const baseShares = 19000 + ((index * 16400) % 95000);
+      return { likes: baseLikes, shares: baseShares };
+    }
+
+    function formatCompactCount(num) {
+      if (num >= 1000000) {
+        return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      }
+      if (num >= 1000) {
+        return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      }
+      return String(num);
+    }
+
+    function buildShareUrl(num) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#video-${num}`;
+    }
 
     // Set footer year safely
     const yearEl = document.getElementById('year');
@@ -345,6 +454,72 @@
       }, 3000);
     }
 
+    // Share modal controls
+    const shareModal = document.getElementById('shareModal');
+    const shareModalTitle = document.getElementById('shareModalTitle');
+    const shareLinkInput = document.getElementById('shareLinkInput');
+    const closeShareModal = document.getElementById('closeShareModal');
+    const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+    const nativeShareBtn = document.getElementById('nativeShareBtn');
+    let activeShareNum = 1;
+
+    function openShareModal(num, shareUrl) {
+      activeShareNum = num;
+      if (shareModalTitle) shareModalTitle.textContent = `Share Short #${num}`;
+      if (shareLinkInput) shareLinkInput.value = shareUrl;
+      if (shareModal) {
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+      }
+    }
+
+    function hideShareModal() {
+      if (shareModal) {
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      }
+    }
+
+    if (closeShareModal) closeShareModal.addEventListener('click', hideShareModal);
+    if (shareModal) {
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) hideShareModal();
+      });
+    }
+
+    if (copyShareLinkBtn && shareLinkInput) {
+      copyShareLinkBtn.addEventListener('click', async () => {
+        const val = shareLinkInput.value;
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (e) {
+          shareLinkInput.select();
+          document.execCommand('copy');
+        }
+        showToast(`Copied shareable link for Short #${activeShareNum}!`);
+      });
+    }
+
+    if (nativeShareBtn && shareLinkInput) {
+      nativeShareBtn.addEventListener('click', async () => {
+        const url = shareLinkInput.value;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `Trending Short #${activeShareNum} HD`,
+              text: `Watch Short #${activeShareNum} in Full HD:`,
+              url,
+            });
+            showToast(`Shared Short #${activeShareNum}!`);
+          } catch (err) {
+            // User cancelled share sheet
+          }
+        } else {
+          showToast('Use Copy to copy the link on this device.');
+        }
+      });
+    }
+
     // Render all videos in a clean single-column layout
     const videoList = document.getElementById('videoList');
     const badgeStyles = [
@@ -362,6 +537,26 @@
         const tagClass = tagColors[index % tagColors.length];
         const subLabel = type === 'video' ? 'Direct HD' : isInstagram ? 'Insta Reel' : 'Auto-Play HD';
         const formatLabel = type === 'video' ? '9:16 Video' : isInstagram ? '9:16 Reel' : '9:16 Shorts';
+
+        const stats = getVideoStats(index);
+        const storageKey = `mgh_video_state_${num}`;
+        let savedState = { liked: false, extraLikes: 0, extraShares: 0 };
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (parsed && typeof parsed === 'object') {
+            savedState = {
+              liked: Boolean(parsed.liked),
+              extraLikes: Number(parsed.extraLikes) || 0,
+              extraShares: Number(parsed.extraShares) || 0,
+            };
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+
+        let currentLikes = stats.likes + savedState.extraLikes;
+        let currentShares = stats.shares + savedState.extraShares;
+        let isLiked = savedState.liked;
 
         const playerHtml =
           type === 'video'
@@ -385,7 +580,8 @@
               ></iframe>`;
 
         const section = document.createElement('section');
-        section.className = 'flex flex-col items-center gap-6 w-full';
+        section.id = `video-${num}`;
+        section.className = 'flex flex-col items-center gap-4 w-full';
         section.setAttribute('aria-label', `Trending Video ${num}`);
 
         section.innerHTML = `
@@ -416,12 +612,80 @@
             </svg>
             <span>DOWNLOAD FULL VIDEO HD</span>
           </a>
+
+          <div class="grid grid-cols-2 gap-3 w-full max-w-[380px]">
+            <button
+              type="button"
+              class="action-btn like-btn ${isLiked ? 'liked' : ''} inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-100 cursor-pointer"
+              aria-pressed="${isLiked}"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span>Like</span>
+              <span class="like-count text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/10">${formatCompactCount(currentLikes)}</span>
+            </button>
+
+            <button
+              type="button"
+              class="action-btn share-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-100 cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span>Share</span>
+              <span class="share-count text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/10">${formatCompactCount(currentShares)}</span>
+            </button>
+          </div>
         `;
 
-        const btn = section.querySelector('a');
-        if (btn) {
-          btn.addEventListener('click', () => {
+        const downloadBtn = section.querySelector('a.btn-download');
+        if (downloadBtn) {
+          downloadBtn.addEventListener('click', () => {
             showToast(`Opening download link for Video #${num} HD...`);
+          });
+        }
+
+        const likeBtn = section.querySelector('.like-btn');
+        const likeCountEl = section.querySelector('.like-count');
+        if (likeBtn && likeCountEl) {
+          likeBtn.addEventListener('click', () => {
+            isLiked = !isLiked;
+            currentLikes += isLiked ? 1 : -1;
+            savedState.liked = isLiked;
+            savedState.extraLikes = currentLikes - stats.likes;
+
+            likeBtn.classList.toggle('liked', isLiked);
+            likeBtn.setAttribute('aria-pressed', String(isLiked));
+            const heartPath = likeBtn.querySelector('svg');
+            if (heartPath) heartPath.setAttribute('fill', isLiked ? 'currentColor' : 'none');
+            likeCountEl.textContent = formatCompactCount(currentLikes);
+
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(savedState));
+            } catch (err) {
+              // Ignore storage errors
+            }
+
+            showToast(isLiked ? `Liked Short #${num}!` : `Removed like from Short #${num}`);
+          });
+        }
+
+        const shareBtn = section.querySelector('.share-btn');
+        const shareCountEl = section.querySelector('.share-count');
+        if (shareBtn && shareCountEl) {
+          shareBtn.addEventListener('click', () => {
+            currentShares += 1;
+            savedState.extraShares = currentShares - stats.shares;
+            shareCountEl.textContent = formatCompactCount(currentShares);
+
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(savedState));
+            } catch (err) {
+              // Ignore storage errors
+            }
+
+            openShareModal(num, buildShareUrl(num));
           });
         }
 
@@ -429,5 +693,8 @@
       });
     }
   </script>
+
+  <!-- Adsterra Social Bar Ads -->
+  <script data-cfasync="false" src="https://dcengg.org/14/953fa404b344c599fb14f1aa5387bc34"></script>
 </body>
 </html>
