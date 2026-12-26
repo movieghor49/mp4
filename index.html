@@ -453,7 +453,7 @@
 
         if (videoId) {
           return {
-            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`,
+            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=0&mute=1&loop=1&playlist=${videoId}&rel=0`,
             type: 'iframe',
             isInstagram: false,
           };
@@ -560,11 +560,16 @@
     if (videoList) {
       videos.forEach((rawUrl, index) => {
         const num = index + 1;
+        const shouldAutoplay = index === 0;
         const { embedUrl, type, isInstagram } = formatVideoEmbedUrl(rawUrl);
         const badgeClass = badgeStyles[index % badgeStyles.length];
         const tagClass = tagColors[index % tagColors.length];
-        const subLabel = type === 'video' ? 'Direct HD' : isInstagram ? 'Insta Reel' : 'Auto-Play HD';
+        const subLabel = type === 'video' ? 'Direct HD' : isInstagram ? 'Insta Reel' : (shouldAutoplay ? 'Auto-Play HD' : 'HD Video');
         const formatLabel = type === 'video' ? '9:16 Video' : isInstagram ? '9:16 Reel' : '9:16 Shorts';
+        const finalEmbedUrl =
+          type === 'iframe' && !isInstagram && shouldAutoplay
+            ? embedUrl.replace('autoplay=0', 'autoplay=1')
+            : embedUrl;
 
         const stats = getVideoStats(index);
         const storageKey = `mgh_video_state_${num}`;
@@ -590,19 +595,18 @@
           type === 'video'
             ? `<video
                 class="w-full h-full object-cover"
-                src="${embedUrl}"
-                autoplay
-                muted
+                src="${finalEmbedUrl}"
+                ${shouldAutoplay ? 'autoplay muted' : 'preload="metadata"'}
                 loop
                 playsinline
                 controls
               ></video>`
             : `<iframe
                 class="${isInstagram ? 'insta-crop-iframe' : 'absolute inset-0 w-full h-full border-0'}"
-                src="${embedUrl}"
+                src="${finalEmbedUrl}"
                 title="Trending Video ${num}"
                 scrolling="${isInstagram ? 'no' : 'auto'}"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allow="${shouldAutoplay ? 'autoplay; ' : ''}fullscreen; encrypted-media; picture-in-picture"
                 allowfullscreen
                 loading="lazy"
               ></iframe>`;
