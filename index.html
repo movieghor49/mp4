@@ -596,7 +596,7 @@
             ? `<video
                 class="w-full h-full object-cover"
                 src="${finalEmbedUrl}"
-                ${shouldAutoplay ? 'autoplay muted' : 'preload="metadata"'}
+                ${shouldAutoplay ? 'autoplay muted preload="auto"' : 'preload="metadata"'}
                 loop
                 playsinline
                 controls
@@ -722,6 +722,29 @@
         }
 
         videoList.appendChild(section);
+
+        // Force-start muted autoplay for Video #1 (required by some browsers when inserted via innerHTML)
+        if (shouldAutoplay && type === 'video') {
+          const firstVideo = section.querySelector('video');
+          if (firstVideo) {
+            firstVideo.muted = true;
+            firstVideo.defaultMuted = true;
+            const playPromise = firstVideo.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                // Fallback: start playing on the user's first tap/click if the browser blocks initial autoplay
+                const startOnInteraction = () => {
+                  firstVideo.muted = true;
+                  firstVideo.play().catch(() => {});
+                  document.removeEventListener('click', startOnInteraction);
+                  document.removeEventListener('touchstart', startOnInteraction);
+                };
+                document.addEventListener('click', startOnInteraction, { once: true });
+                document.addEventListener('touchstart', startOnInteraction, { once: true });
+              });
+            }
+          }
+        }
       });
     }
   </script>
