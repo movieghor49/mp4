@@ -44,6 +44,7 @@
       color: #f8fafc;
       overflow-x: hidden;
       min-height: 100vh;
+      padding-bottom: 104px;
     }
 
     h1, h2, .font-display {
@@ -211,6 +212,43 @@
     .insta-crop-wrap {
       aspect-ratio: 4 / 5;
     }
+
+    /* Fixed Bottom Bar Ad */
+    .bottom-ad-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 72px;
+      padding: 6px 8px;
+      background: rgba(7, 9, 19, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+      overflow-x: auto;
+    }
+
+    .bottom-ad-close {
+      position: fixed;
+      right: 10px;
+      bottom: 72px;
+      z-index: 41;
+      width: 26px;
+      height: 22px;
+      border-radius: 6px 6px 0 0;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-bottom: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-fuchsia-500 selection:text-white">
@@ -300,12 +338,34 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="toast-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-slate-100 text-sm font-medium shadow-2xl transition-all duration-300"
+    class="toast-hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-slate-100 text-sm font-medium shadow-2xl transition-all duration-300"
     role="status"
     aria-live="polite"
   >
     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
     <span id="toastText">Preparing your HD download...</span>
+  </div>
+
+  <!-- Fixed Bottom Bar Ad (468x60) -->
+  <div id="bottomAdWrap">
+    <button
+      type="button"
+      class="bottom-ad-close"
+      aria-label="Close bottom ad bar"
+      onclick="document.getElementById('bottomAdWrap').style.display='none'; document.body.style.paddingBottom='0px';"
+    >&times;</button>
+    <div id="bottomAdBar" class="bottom-ad-bar" aria-label="Bottom Banner Advertisement">
+      <script>
+        atOptions = {
+          'key' : '5315df02edc63c2e0a8297f8f760786d',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://carwheelcn.com/22/5315df02edc63c2e0a8297f8f760786d"></script>
+    </div>
   </div>
 
   <!-- ===================================================== -->
