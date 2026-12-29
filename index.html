@@ -802,6 +802,21 @@
 
         videoList.appendChild(section);
 
+        // Add Adsterra Native Banner right below 1st video's Like & Share buttons
+        if (index === 0) {
+          const nativeAdContainer = document.createElement('div');
+          nativeAdContainer.className = 'w-full max-w-[380px] mx-auto mt-2';
+          nativeAdContainer.innerHTML = '<div id="container-4c07ce7afb4001f8cbafe4820f045d8b"></div>';
+          videoList.appendChild(nativeAdContainer);
+
+          const nativeAdScript = document.createElement('script');
+          nativeAdScript.async = true;
+          nativeAdScript.setAttribute('fetchpriority', 'high');
+          nativeAdScript.setAttribute('data-cfasync', 'false');
+          nativeAdScript.src = 'https://bicea.org/21/4c07ce7afb4001f8cbafe4820f045d8b';
+          videoList.appendChild(nativeAdScript);
+        }
+
         // Force-start muted autoplay for Video #1 (required by some browsers when inserted via innerHTML)
         if (shouldAutoplay && type === 'video') {
           const firstVideo = section.querySelector('video');
@@ -827,7 +842,5 @@
       });
     }
   </script>
-
- 
 </body>
 </html>
