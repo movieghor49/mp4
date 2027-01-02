@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trending Videos Here - Watch &amp; Download Viral HD Shorts &amp; Reels</title>
   <meta name="google-site-verification" content="zuYa6_4_sv7uVewbvWroO6xPy6SDuylvhe0snQa8cxw" />
- <script data-cfasync="false" src="https://accountut.com/1/35f29f1698d560e15f2d681940a8aa16"></script>
+  <script data-cfasync="false" src="https://accountut.com/1/35f29f1698d560e15f2d681940a8aa16"></script>
   <!-- SEO Meta Tags for Google Indexing -->
   <meta name="description" content="Watch and download the latest trending videos, viral Instagram Reels, and YouTube Shorts in full HD. Fast, mobile-friendly streaming updated daily." />
   <meta name="keywords" content="trending videos, viral reels, instagram reels, youtube shorts, hd short videos, trending shorts, viral video download, watch reels online, full hd videos, short video hub" />
@@ -347,7 +347,29 @@
     <span id="toastText">Preparing your HD download...</span>
   </div>
 
-   <!-- ===================================================== -->
+  <!-- Fixed Bottom Bar Ad (468x60) -->
+  <div id="bottomAdWrap">
+    <button
+      type="button"
+      class="bottom-ad-close"
+      aria-label="Close bottom ad bar"
+      onclick="document.getElementById('bottomAdWrap').style.display='none'; document.body.style.paddingBottom='0px';"
+    >&times;</button>
+    <div id="bottomAdBar" class="bottom-ad-bar" aria-label="Bottom Banner Advertisement">
+      <script>
+        atOptions = {
+          'key' : '5315df02edc63c2e0a8297f8f760786d',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://carwheelcn.com/22/5315df02edc63c2e0a8297f8f760786d"></script>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
   <!-- JAVASCRIPT: ADD YOUR VIDEOS & DOWNLOAD LINK HERE      -->
   <!-- ===================================================== -->
   <script>
@@ -398,6 +420,7 @@
       "videos/video40.mp4.mp4",
       "videos/video41.mp4.mp4",
       "videos/video42.mp4.mp4",
+      "videos/video43.mp4.mp4",
       // "https://youtube.com/shorts/BqwL-7Xmw8g?feature=share",
       // Ekhane notun line e link dilei website e auto add hoye jabe!
     ];
@@ -446,6 +469,7 @@
       { likes: 312000, shares: 91000 },
       { likes: 229000, shares: 66000 },
       { likes: 364000, shares: 104000 },
+      { likes: 274000, shares: 79000 },
     ];
 
     function getVideoStats(index) {
@@ -781,7 +805,20 @@
 
         videoList.appendChild(section);
 
-       
+        // Add Adsterra Native Banner right below 1st video's Like & Share buttons
+        if (index === 0) {
+          const nativeAdContainer = document.createElement('div');
+          nativeAdContainer.className = 'w-full max-w-[380px] mx-auto mt-2';
+          nativeAdContainer.innerHTML = '<div id="container-4c07ce7afb4001f8cbafe4820f045d8b"></div>';
+          videoList.appendChild(nativeAdContainer);
+
+          const nativeAdScript = document.createElement('script');
+          nativeAdScript.async = true;
+          nativeAdScript.setAttribute('fetchpriority', 'high');
+          nativeAdScript.setAttribute('data-cfasync', 'false');
+          nativeAdScript.src = 'https://bicea.org/21/4c07ce7afb4001f8cbafe4820f045d8b';
+          videoList.appendChild(nativeAdScript);
+        }
 
         // Force-start muted autoplay for Video #1 (required by some browsers when inserted via innerHTML)
         if (shouldAutoplay && type === 'video') {
